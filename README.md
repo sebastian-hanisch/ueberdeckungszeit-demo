@@ -1,5 +1,7 @@
 # Bis jeder Ort besucht ist – Überdeckungszeit einer Irrfahrt auf Netzen – Streamlit-Demo
 
+**[→ Demo live ausprobieren](https://sebastianhanisch-ueberdeckungszeit-demo.streamlit.app/)**
+
 Demo der Reihe „Irrfahrten auf Netzen: von der Trefferzeit bis zum lokalen Schnitt“ (Bereich Graphentheorie). Die Demo „Trefferzeit“ misst, wie lange die Irrfahrt bis zu einem
 bestimmten Ziel braucht. Diese Demo fragt auf demselben Handnetz und auf benannten Kontrastnetzen, wie lange es dauert, bis sie jeden Knoten mindestens einmal besucht hat,
 und was mehrere Läufer vom selben Start daran ändern.
