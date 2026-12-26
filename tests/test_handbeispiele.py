@@ -63,6 +63,39 @@ def test_weg_a_m_b_zwei_laeufer_sieben_drittel():
     assert 2 * r[2][1] < r[1][1]
 
 
+def _runden_zwei_laeufer_weg3(bleiben):
+    """Erwartete Runden, bis zwei Läufer ab der Mitte des Wegs a-m-b beide Enden besucht haben, in Brüchen (Gauß-Elimination)."""
+    nb = {0: [1], 1: [0, 2], 2: [1]}
+
+    def schritt(u):
+        zuege = [(w, (1 - bleiben) / len(nb[u])) for w in nb[u]]
+        return zuege + ([(u, bleiben)] if bleiben else [])
+
+    zustaende = [(S, p, q) for S in range(8) if S >> 1 & 1 and S != 7 for p in range(3) for q in range(3) if S >> p & 1 and S >> q & 1]
+    ix = {z: i for i, z in enumerate(zustaende)}
+    n = len(zustaende)
+    M = [[F(int(i == j)) for j in range(n)] + [F(1)] for i in range(n)]
+    for i, (S, p, q) in enumerate(zustaende):
+        for u, pu in schritt(p):
+            for v, pv in schritt(q):
+                ziel = (S | 1 << u | 1 << v, u, v)
+                if ziel[0] != 7:
+                    M[i][ix[ziel]] -= pu * pv
+    for spalte in range(n):
+        pivot = next(z for z in range(spalte, n) if M[z][spalte])
+        M[spalte], M[pivot] = M[pivot], M[spalte]
+        M[spalte] = [x / M[spalte][spalte] for x in M[spalte]]
+        for z in range(n):
+            if z != spalte and M[z][spalte]:
+                M[z] = [x - M[z][spalte] * y for x, y in zip(M[z], M[spalte])]
+    return M[ix[(2, 1, 1)]][n]
+
+
+def test_zwei_traege_laeufer_sind_nicht_genau_doppelt_so_langsam():
+    assert _runden_zwei_laeufer_weg3(F(0)) == F(7, 3)
+    assert _runden_zwei_laeufer_weg3(F(1, 2)) == F(1660, 357) != 2 * F(7, 3)
+
+
 def test_vierkreis_mit_diagonale_und_pendelzeit():
     c4 = N.vierkreis()
     mit = N.mit_kante(c4, 0, 2)

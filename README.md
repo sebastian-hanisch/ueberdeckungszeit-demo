@@ -111,7 +111,7 @@ Gesamtschritte mit halber Breite des 95-%-Intervalls; τ und k auf eigenen Zufal
 - Die Beobachtung zu neuen Verbindungen innerhalb und zwischen den Hallen ist nur für 2×2 und 3×3 gerechnet.
 - Der schlechteste Start der Gitterhallen ab 4×4 ist gemessen; nahe Werte lassen sich nicht sicher ordnen.
 - Der Karten-Plan ist eine obere Schranke, nicht als kürzester Plan bewiesen; die genannten Faktoren „Irrfahrer gegen Plan“ sind deshalb Untergrenzen für den Faktor gegen den kürzesten Plan.
-- Die Sätze zu vielen Läufern (Alon u. a.) und zur Kante (Barlow u. a.) sind Aussagen anderer Arbeiten, nicht nachgerechnet. Die Arbeit von Matthews (1988) ist nicht im Original eingesehen.
+- Die Sätze zu vielen Läufern (Alon u. a.) und zur Kante (Barlow u. a.) sind Aussagen anderer Arbeiten, nicht nachgerechnet. Die Arbeit von Matthews (1988) ist nach Levin, Peres und Wilmer, *Markov Chains and Mixing Times* (Satz 11.2), zitiert.
 - Ein Literaturtest mit Zahlen aus einer Quelle fehlt (offen): Geschlossene Formeln (vollständiges Netz, Kreis, Weg vom Ende) werden an der eigenen Rechnung geprüft, nicht an einer abgedruckten Tabelle.
 - Die Wahl des Starts per Klick auf die Karte ist nicht mit einem echten Mausklick bestätigt.
 
@@ -119,9 +119,9 @@ Gesamtschritte mit halber Breite des 95-%-Intervalls; τ und k auf eigenen Zufal
 
 - **Handrechnungen** (`tests/test_handbeispiele.py`): Handnetz, Weg a–m–b (7/3 für zwei Läufer, von Hand), 4-Kreis, Flurknoten-Netz, 2×2-Hallen, Karten-Pläne auf dem Handnetz.
 - **Orakel** (`tests/test_oracle_ueberdeckungszeit.py`, `tests/orakel_hilfen.py`): Zustandsraum und Reihe gegen Ein-/Ausschluss in Brüchen (je gemiedene Menge ein System); fester Rücksprung gegen die Kette mit Phase; Säle gegen Aufzählung und gegen Ein-/Ausschluss über Symmetrieklassen in Brüchen; Mengenschranke gegen Aufzählung; Simulation gegen Rechnung (Band) und bitgleich gegen eine Schleifenfassung; Karten-Plan gegen die kürzesten Pläne aus der Breitensuche und gegen alle Zerlegungen.
-- **Eigenschaften** (`tests/test_eigenschaften_ueberdeckungszeit.py`): Matthews- und Aleliunas-Schranke, mehr Läufer brauchen nie mehr Runden, Umnummerieren, träge Irrfahrt verdoppelt, kein Plan unter der unteren Schranke. Nicht geprüft werden „neue Verbindung verkürzt“, „S_k ≤ k“ und „Rücksprung höchstens so teuer wie k Läufer“: alle drei sind falsch.
+- **Eigenschaften** (`tests/test_eigenschaften_ueberdeckungszeit.py`): Matthews- und Aleliunas-Schranke, mehr Läufer brauchen nie mehr Runden, Umnummerieren, träge Irrfahrt verdoppelt die Zeit eines Läufers, kein Plan unter der unteren Schranke. Nicht geprüft werden „neue Verbindung verkürzt“, „S_k ≤ k“ und „Rücksprung höchstens so teuer wie k Läufer“: alle drei sind falsch.
 - **Oberfläche:** AppTest (jedes Preset mit Verdikt, jedes Netz, jeder Gegner-Fall, Permalink), Layout, Footer, Laufzeit-Importe, Randfälle.
-- Zusammen 469 Tests, seriell einige Minuten.
+- Zusammen 470 Tests, seriell einige Minuten.
 
 ## Dateistruktur
 
@@ -145,7 +145,7 @@ Gesamtschritte mit halber Breite des 95-%-Intervalls; τ und k auf eigenen Zufal
 ## Bewusst nicht umgesetzt
 
 - **Spannbäume:** Die [Demo zu zufälligen Spannbäumen](https://sebastianhanisch-random-spanning-tree-demo.streamlit.app/) lässt eine Irrfahrt von der Wurzel laufen, bis alle Plätze gesehen sind (Aldous-Broder). Hier geht es nur um die Zeit.
-- Keine gerichteten oder gewichteten Netze, keine träge Kette (sie verdoppelt die Zeit), keine Mischzeit.
+- Keine gerichteten oder gewichteten Netze, keine träge Kette (bei einem Läufer verdoppelt sie die erwartete Zeit), keine Mischzeit.
 - Sätze zu vielen Läufern (Alon u. a.) und zur Wirkung einer Kante (Barlow u. a.) werden nur genannt.
 - Kein Barbell-Wert für die Beschleunigung: Er streut stark.
 

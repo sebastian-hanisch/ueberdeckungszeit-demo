@@ -500,7 +500,7 @@ st.markdown(
 st.markdown(
     """
 * **Aldous-Broder:** Die [Demo zu zufälligen Spannbäumen](https://sebastianhanisch-random-spanning-tree-demo.streamlit.app/) lässt eine Irrfahrt von der Wurzel laufen, bis alle Plätze gesehen sind, und baut daraus einen Spannbaum. Hier geht es nur um die Zeit.
-* **Träge Irrfahrt:** Bleibt die Irrfahrt in jedem Schritt mit Wahrscheinlichkeit ½ stehen, wird die Überdeckungszeit genau doppelt so lang.
+* **Träge Irrfahrt:** Bleibt ein Läufer in jedem Schritt mit Wahrscheinlichkeit ½ stehen, ist seine erwartete Überdeckungszeit genau doppelt so lang. Für mehrere Läufer gilt der Faktor 2 nicht genau: Auf dem Weg mit 3 Plätzen brauchen zwei träge Läufer ab der Mitte 1660/357 ≈ 4,65 Runden statt 2 · 7/3 ≈ 4,67.
 * **Gerichtete oder gewichtete Netze** rechnet die Demo nicht.
 * **Zufall gegen Plan:** Wer die Karte kennt und sich absprechen kann, ist in den gemessenen Fällen mit weniger Runden fertig. Die Irrfahrt braucht beides nicht.
 """
@@ -581,10 +581,11 @@ $$
 t_{\mathrm{cov}} \ge \min_{u \ne v \in B} H(u,v) \cdot h_{|B|-1}
 $$
 
-**Literatur.** D. Levin, Y. Peres, E. Wilmer, *Markov Chains and Mixing Times*, 2. Auflage: Matthews-Methode (Satz 11.2 und Proposition 11.4). R. Aleliunas, R. Karp, R. Lipton, L. Lovász,
-C. Rackoff (1979), Satz 4: Überdeckungszeit von jedem Start höchstens $2m(n-1)$. L. Lovász, *Random Walks on Graphs: A Survey* (1993): Kreis $n(n-1)/2$, vollständiges Netz $(n-1)\,h_{n-1}$.
-M. Barlow, J. Ding, A. Nachmias, Y. Peres, *The evolution of the cover time*, Proposition 1.4. N. Alon u. a., *Many Random Walks Are Faster Than One*. Die Arbeit von Matthews (1988) ist
-nicht im Original eingesehen.
+**Literatur.** D. Levin, Y. Peres, E. Wilmer, *Markov Chains and Mixing Times*, 2. Auflage: Matthews-Methode (Satz 11.2 und Proposition 11.4; die Arbeit von Matthews, 1988, ist hiernach
+zitiert), Überdeckungszeit des Kreises $n(n-1)/2$ (Beispiel 11.1, dort Lovász 1993 zugeschrieben) und höchstens $2m(n-1)$ Schritte von jedem Start (Satz 11.5, dort Aleliunas, Karp, Lipton,
+Lovász und Rackoff 1979 zugeschrieben). Vollständiges Netz $(n-1)\,h_{n-1}$: die Rechnung des Sammelbilderproblems (Abschnitt 2.2), da jeder Schritt gleich wahrscheinlich auf einen der
+$n-1$ anderen Plätze geht. M. Barlow, J. Ding, A. Nachmias, Y. Peres, *The evolution of the cover time* (arXiv:1001.0609), Proposition 1.4. N. Alon u. a., *Many Random Walks Are Faster
+Than One* (arXiv:0705.0467).
         """
     )
 
