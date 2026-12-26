@@ -125,6 +125,19 @@ Weiter unten: **❓ Kernfragen**, vier **🔬 Experimente**, **🚧 Wo die Annah
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/jeder-ort-besucht-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Jemand läuft ohne Plan durch ein Netz aus Plätzen und Wegen und wählt an jedem Platz zufällig den nächsten Weg. Die Frage ist, wie viele Schritte es im Mittel dauert, bis **jeder Platz** einmal besucht ist. Hängen zwei große Säle nur an einem Flurplatz, verliert ein einzelner Läufer viel Zeit, weil er selten hinausfindet. Schickt man 8 Läufer vom Flur aus los, gehen sie fast sicher in beide Säle und brauchen zusammen weit weniger Schritte als einer. Beginnen die 8 im selben Saal, brauchen sie zusammen mehr.
+
+Auch eine zusätzliche Verbindung kann die Suche verlängern. Die Netze sind erfunden, und die Aussagen gelten für diese Netze und Startplätze.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/jeder-ort-besucht-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Überdeckungszeit", expanded=True):
     st.markdown(
         """
@@ -533,6 +546,23 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 # --- Formeln -------------------------------------------------------------------------------------------------------------------------------------
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/jeder-ort-besucht-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein zusammenhängendes, ungerichtetes Netz und ein Startplatz $s$. Gesucht ist die erwartete Zahl der Schritte, bis eine Irrfahrt, die in jedem Schritt gleich wahrscheinlich zu einem Nachbarn geht, jeden Platz besucht hat; bei $k$ Läufern die erwartete Zahl der Runden.
+
+| Symbol | Bedeutung |
+|---|---|
+| $C(s)$ | Überdeckungszeit ab Start $s$ (ein Läufer) |
+| $T_k$ | Runden, bis $k$ Läufer zusammen jeden Platz besucht haben |
+| $S_k$ | Beschleunigung $C(s)/E[T_k]$; bei $S_k/k$ über eins sparen die Läufer zusammen Schritte |
+| $q_A(t)$ | Wahrscheinlichkeit, in $t$ Schritten keinen Platz der Menge $A$ zu besuchen |
+| $H(u,v)$ | Trefferzeit: erwartete Schritte von $u$ bis zum ersten Besuch von $v$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/jeder-ort-besucht-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben ist ein zusammenhängendes, einfaches, ungerichtetes Netz mit $n$ Plätzen und $m$ Verbindungen und ein Startplatz $s$. Gesucht ist die erwartete Zahl der
